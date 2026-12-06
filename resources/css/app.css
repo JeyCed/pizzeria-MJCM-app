@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/Enums';
+
+/*
+| Identidad visual de Pizza Manolo: ROJO y NEGRO (con un toque de queso amarillo).
+| Los nombres de las escalas se conservan (tomate = rojo, horno = negros/grises neutros,
+| masa = fondos claros) para no tocar las pantallas del sistema.
+| Cambia estos colores y TODA la aplicación cambia de look.
+*/
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+
+    /* Rojo de la marca */
+    --color-tomate-50: #fff1f1;
+    --color-tomate-100: #ffe0e1;
+    --color-tomate-200: #ffc6c8;
+    --color-tomate-300: #ff9a9e;
+    --color-tomate-400: #f95f67;
+    --color-tomate-500: #ec2f3b;
+    --color-tomate-600: #d7141f;
+    --color-tomate-700: #b00f19;
+    --color-tomate-800: #8f111a;
+    --color-tomate-900: #751419;
+
+    /* Fondos claros (casi blancos, un punto cálidos) */
+    --color-masa-50: #faf9f8;
+    --color-masa-100: #f3f1ef;
+    --color-masa-200: #e8e4e0;
+    --color-masa-300: #d6cfc8;
+    --color-masa-400: #b8ada2;
+
+    --color-albahaca-50: #f0f7f1;
+    --color-albahaca-100: #dcecdf;
+    --color-albahaca-200: #bad9c1;
+    --color-albahaca-500: #3f8a4f;
+    --color-albahaca-600: #2f6f3e;
+    --color-albahaca-700: #265933;
+    --color-albahaca-800: #1f472a;
+
+    --color-queso-300: #f8d675;
+    --color-queso-400: #f2bd3b;
+    --color-queso-500: #e6a417;
+
+    /* Negros y grises neutros */
+    --color-horno-50: #f6f6f6;
+    --color-horno-100: #ececec;
+    --color-horno-200: #dadada;
+    --color-horno-300: #b9b9b9;
+    --color-horno-400: #8e8e8e;
+    --color-horno-500: #6b6b6b;
+    --color-horno-600: #4f4f4f;
+    --color-horno-700: #383838;
+    --color-horno-800: #232323;
+    --color-horno-900: #151515;
+    --color-horno-950: #0a0a0a;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: var(--font-sans);
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        letter-spacing: -0.01em;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-tomate-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-tomate-600 text-white shadow-sm hover:bg-tomate-700 active:bg-tomate-800;
+    }
+
+    .btn-green {
+        @apply bg-albahaca-600 text-white shadow-sm hover:bg-albahaca-700;
+    }
+
+    .btn-ghost {
+        @apply bg-white text-horno-700 ring-1 ring-inset ring-horno-200 hover:bg-horno-50;
+    }
+
+    .btn-danger {
+        @apply bg-white text-tomate-700 ring-1 ring-inset ring-tomate-200 hover:bg-tomate-50;
+    }
+
+    .btn-lg {
+        @apply px-5 py-3.5 text-base;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .card {
+        @apply rounded-2xl bg-white shadow-sm ring-1 ring-horno-100;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-horno-700;
+    }
+
+    .input {
+        @apply block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-horno-900 shadow-sm ring-1 ring-inset ring-horno-200 placeholder:text-horno-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-tomate-500;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-sm text-tomate-700;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-horno-500;
+    }
+
+    .td {
+        @apply px-4 py-3 text-sm text-horno-700;
+    }
+}
+
+/* ── Página pública ─────────────────────────────────────────────────────── */
+.site-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wider transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-horno-950 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.site-btn-red {
+    @apply bg-tomate-600 text-white shadow-lg shadow-tomate-900/40 hover:bg-tomate-500 active:bg-tomate-700;
+}
+
+.site-btn-line {
+    @apply text-white ring-2 ring-inset ring-white/70 hover:bg-white hover:text-horno-950;
+}
+
+.site-input {
+    @apply block w-full rounded-xl border-0 bg-white/95 px-4 py-3 text-base text-horno-900 ring-1 ring-inset ring-horno-300 placeholder:text-horno-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-tomate-600;
+}
+
+.site-label {
+    @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-horno-600;
+}
+
+/* Barra de desplazamiento oculta en los carruseles (se sigue pudiendo arrastrar y usar las flechas). */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Foto de la ciudad siempre en blanco y negro (el velo rojo se pone encima en la vista). */
+.hero-photo {
+    filter: grayscale(1) contrast(1.05);
+}
+
+@keyframes spin-slow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spin-slow {
+    animation: spin-slow 60s linear infinite;
+}
+
+@keyframes pop {
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+.pop {
+    animation: pop 0.3s ease;
+}
+
+/* Mantel de cuadros (vichy) para el login: rojo y blanco, como en una pizzería de barrio. */
+.gingham {
+    background-color: #fffdf8;
+    background-image:
+        linear-gradient(90deg, rgba(200, 50, 30, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(200, 50, 30, 0.22) 50%, transparent 50%);
+    background-size: 48px 48px;
+}
+
+/* Barras de la gráfica de ventas. */
+.bar {
+    transition: height 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
